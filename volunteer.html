@@ -10,13 +10,13 @@
 /* VOICE: warm, humane, plain-spoken; a patient's-eye view of a long night.
    IDEA: a hospital waiting room played like a cosy visual novel, with a live wait-time board.
    PICTURE: a wide animated waiting room: chubby characters breathe, blink, cough, rock a baby; volunteers walk, sit, wave and react.
-   COLOUR and TYPE: mint clinical walls, night window, deep green LED board; vests teal / rose / red; Archivo + Atkinson Hyperlegible.
+   COLOUR and TYPE: mint clinical walls, night window, deep green LED board; vests teal / rose / indigo; Archivo + Atkinson Hyperlegible.
    LAYOUT: title band and scenario cards; in play: full-width scene, then dialogue beside board and meters. */
 :root{color-scheme:light dark;
 --bg:light-dark(#e4f1ec,#0d1b18);--wall:light-dark(#cfe7df,#1a3630);--wall2:light-dark(#bfdcd3,#152d28);--floor:light-dark(#d9e4dc,#122520);--tile:light-dark(#c7d6cc,#1a332c);
 --ink:light-dark(#10302a,#e2f2ec);--mute:light-dark(#46655e,#9dbdb4);--card:light-dark(#ffffff,#16302a);
 --line:light-dark(#b4d3c9,#2a4b42);--board:#0a1d18;--led:#7df0c3;
---svc:light-dark(#17806a,#3cc3a2);--cc:light-dark(#c2486c,#ec7f9f);--fa:light-dark(#cc3a29,#f2735f);--role:var(--svc)}
+--svc:light-dark(#17806a,#3cc3a2);--cc:light-dark(#c2486c,#ec7f9f);--fa:light-dark(#cc3a29,#f2735f);--al:light-dark(#4a55c4,#9aa6f5);--role:var(--svc)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
@@ -33,7 +33,8 @@ button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px}
 button:focus-visible,input:focus-visible{outline:3px solid var(--role);outline-offset:2px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:8px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 6px 20px -14px #0006}
-.card .who{display:flex;gap:14px;align-items:flex-end}
+.card .who{display:flex;gap:14px;align-items:center}
+.card .chip{align-self:flex-start;border-radius:8px;line-height:1.3}
 .card .av{flex:none;width:76px;height:96px;background:color-mix(in srgb,var(--role) 14%,transparent);border-radius:14px}
 .card:hover .av .who-g{animation:hop .5s}
 .chip{display:inline-block;padding:3px 10px;border-radius:99px;color:#fff;font-size:14px;font-weight:700;background:var(--role)}
@@ -146,7 +147,7 @@ svg .arm,svg .lg{transform-box:fill-box;transform-origin:50% 6%;transition:trans
 <body>
 <header class="band"><div class="wrap">
   <h1>ED Waiting Room</h1>
-  <p class="lede">Play as a patient in a busy emergency department. Over four nights you meet the three kinds of volunteer: Service, Compassionate Care and First-Aid. What you say and do changes how the wait feels.</p>
+  <p class="lede">Play as a patient in a busy emergency department. Over four nights you meet the three kinds of volunteer: Service, Compassionate Care, and Accessibility and Language. What you say and do changes how the wait feels.</p>
 </div></header>
 
 <main class="band"><div class="wrap">
@@ -172,8 +173,8 @@ svg .arm,svg .lg{transform-box:fill-box;transform-origin:50% 6%;transition:trans
           </div>
           <div class="bd-body">
             <p class="bd-key">Find your number from your triage slip</p>
-            <div class="bd-tbl"><div class="bd-th"><span>Number</span><span>Expected time</span><span>Status</span></div><div id="board"></div></div>
-            <p class="bd-why">People are seen by urgency, not arrival time. Ambulance arrivals can push waits up; free rooms and extra staff bring them down.</p>
+            <div class="bd-tbl"><div class="bd-th"><span>Number</span><span>Likely called</span><span>Status</span></div><div id="board"></div></div>
+            <p class="bd-why"><b>These are estimates, not appointment times.</b> The most urgent patients are seen first, so waits can change.</p>
           </div>
           <div class="bd-foot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v5"></path><path d="M12 16.5v.5"></path></svg>Feeling worse? Tell the triage nurse straight away.</div>
         </div>
@@ -189,7 +190,7 @@ const $=s=>document.querySelector(s);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const fmt=m=>m<60?`${m} min`:`${Math.floor(m/60)} h ${String(m%60).padStart(2,'0')} m`;
-const ROLES={svc:{n:'Service',v:'--svc'},cc:{n:'Compassionate Care',v:'--cc'},fa:{n:'First-Aid',v:'--fa'}};
+const ROLES={svc:{n:'Service',v:'--svc'},cc:{n:'Compassionate Care',v:'--cc'},al:{n:'Accessibility and Language',v:'--al'}};
 const MOUTH={happy:'M-5 12q5 5 10 0',ok:'M-5 13h10',sad:'M-5 15q5 -4 10 0'};
 
 /* ---------- character drawing ---------- */
@@ -232,11 +233,11 @@ const at=(x,y,s)=>`<g transform="translate(${x} ${y})">${s}</g>`;
 
 /* ---------- characters ---------- */
 const V={svc:{skin:'#e9b48f',hair:'#4a2f22',style:'short',shirt:'#f4f7f6',vest:'#1f9a7c',pants:'#34495e'},
- cc:{skin:'#b97d55',hair:'#1e1414',style:'long',shirt:'#f4f7f6',vest:'#d65a7e',pants:'#3a3550'},
- fa:{skin:'#8a5a3c',hair:'#1a1210',style:'curly',shirt:'#f4f7f6',vest:'#d9432f',pants:'#2b3d4f',cross:1}};
+ cc:{skin:'#b97d55',hair:'#1e1414',style:'long',shirt:'#f4f7f6',vest:'#d65a7e',pants:'#3a3550'}, 
+ al:{skin:'#c98e6b',hair:'#2a1a12',style:'bun',shirt:'#f4f7f6',vest:'#4a55c4',pants:'#2f3550'}};
 const YOU={svc:{skin:'#f1c6a5',hair:'#7a4b2a',style:'short',shirt:'#3f8f6e',pants:'#3b4a5a'},
- cc:{skin:'#f3cfb6',hair:'#e4dfda',style:'bun',shirt:'#8b6bb5',pants:'#5a4a6a',glasses:1,sling:1},
- fa:{skin:'#c68b62',hair:'#1a1a1a',style:'short',shirt:'#8a96a3',pants:'#2f3b4a'}};
+ cc:{skin:'#f3cfb6',hair:'#e4dfda',style:'bun',shirt:'#8b6bb5',pants:'#5a4a6a',glasses:1,sling:1}, 
+ al:{skin:'#e8c09a',hair:'#bdbdbd',style:'bun',shirt:'#c0504d',pants:'#3e3a4a',glasses:1}};
 V.kids={skin:'#f0c8a8',hair:'#b5651d',style:'short',shirt:'#f4f7f6',vest:'#1f9a7c',pants:'#4a4a5a',glasses:1};
 YOU.kids={skin:'#d7a07a',hair:'#3b2418',style:'long',shirt:'#5b7fbf',pants:'#3b3b4f'};
 const KID={skin:'#d7a07a',hair:'#3b2418',style:'short',shirt:'#f2c14e',pants:'#3e5c8a'};
@@ -255,16 +256,23 @@ const HUB=[
  {k:'d',t:"Can you tell me what’s wrong with me?",go:'dx'},
  {t:"I’m okay for now, thanks.",go:'end'}];
 
+const AHUB=[
+ {k:'b',t:"What does the board mean? Which one is me?",go:'board'},
+ {k:'c',t:"I won’t understand when they call my name.",go:'call'},
+ {k:'s',t:"Can I get updates on my phone?",go:'texts'},
+ {k:'d',t:"Is it pneumonia? What’s wrong with me?",go:'dx'},
+ {t:"That’s all for now, thank you.",go:'end'}];
+
 const SC={
 svc:{title:"Hour three",role:'svc',vol:'Sam',time:'9:40',
  you:{name:'Alex, 34',desc:'Stomach pain since lunch. Triaged as urgent but not an emergency.',id:'B-27'},
  m:[60,25,20],wait:160,board:[['A-04',15],['A-09',50],['B-12',85],['B-19',120],['C-03',190]],
  without:"Alex sits cold, thirsty and in the dark for hours, might drink from the fountain before a possible scan, or might give up and leave without being seen.",
  start:'a',nodes:{
- a:{who:'n',pos:'far',set:{cold:1},emo:{you:'…'},text:"It’s 9:40 pm and you’ve been in the waiting room for three hours. Your phone is at 6%, the air conditioning is blasting, and your mouth is dry. A volunteer in a teal vest is chatting with the triage desk.",
+ a:{who:'n',pos:'far',set:{cold:1},emo:{you:'…'},text:"It’s 9:40 pm and you’ve been in the waiting room for three hours. Your phone is at 6%, the air conditioning is blasting, and your mouth is dry. A volunteer in a teal vest is checking in with the triage nurse, who points out the people who have waited longest.",
   ch:[{t:"Wave them over",go:'hi',fx:[-5,0,0]},{t:"Keep your head down. They look busy.",go:'skip',fx:[10,-5,0]}]},
  skip:{who:'n',pos:'far',wait:-20,emo:{you:'brr'},text:"Twenty minutes later you’re shivering. The volunteer starts making rounds and heads your way anyway.",ch:[{t:"Look up",go:'hi'}]},
- hi:{who:'v',pos:'near',act:'wave',emo:{vol:'Hi!'},text:"Hi, I’m Sam, one of the ED volunteers. I check in with everyone who’s been here a while. Is there anything I can get you to make the wait easier?",ch:HUB},
+ hi:{who:'v',pos:'near',act:'wave',emo:{vol:'Hi!'},note:"At the start of each shift, volunteers check in with their Head Volunteer and the triage nurse, who point out patients who have waited longest or need extra help.",text:"Hi, I’m Sam, one of the ED volunteers. The triage nurse asked me to check on everyone who’s been here a while. Is there anything I can get you to make the wait easier?",ch:HUB},
  hub:{who:'v',pos:'near',text:"Anything else I can grab while I’m here?",ch:HUB},
  water:{who:'v',pos:'near',emo:{vol:'?'},note:"Service volunteers check “nothing by mouth” status with clinical staff before offering any food or drink.",
   text:"I’d love to, but with stomach pain the team sometimes needs you to have nothing to eat or drink until a doctor sees you, in case you need a scan or procedure. Let me check with your triage nurse first. It’ll take two minutes.",
@@ -305,7 +313,9 @@ cc:{title:"Alone at night",role:'cc',vol:'Priya',time:'10:15',
  phone:{who:'v',pos:'sit',emo:{vol:'!'},fx:[-15,0,15],did:"Connected Rose to the patient phone and the social worker",note:"Volunteers connect patients to services the hospital already offers, like the patient phone, social work and interpreters.",
   text:"There’s a patient phone at the desk, and the ED social worker can help track down a number if we need to. Do you remember your neighbour’s name? She might have your daughter’s number.",ch:[{t:"Yes, it’s Carol. She would.",go:'call'}]},
  call:{who:'n',pos:'far',later:{emo:{you:'Lena’s coming ♥'},pos:'sit'},fx:[-15,10,10],wait:-10,text:"Priya brings the patient phone over. Carol has the number, and your daughter Lena picks up on the second ring. She’ll drive over and stay with Frank tonight.",ch:[{t:"Hand the phone back",go:'close'}]},
- close:{who:'v',pos:'sit',text:"How are you feeling now?",ch:[{t:"Lighter. Thank you.",go:'end',fx:[-5,0,0]},{t:"Still scared about my wrist.",go:'close2'}]},
+ close:{who:'v',pos:'sit',text:"How are you feeling now?",ch:[{t:"Lighter. Thank you.",go:'end',fx:[-5,0,0]},{t:"Still scared about my wrist.",go:'close2'},{t:"Better. But I can’t keep doing this on my own at home.",go:'res'}]},
+ res:{who:'v',pos:'sit',act:'nod',emo:{vol:'♥'},fx:[-10,5,15],did:"Linked Rose to caregiver supports in the community through the social worker",note:"Compassionate Care volunteers also link patients to community supports (social prescribing). They point the way and hand off to the social worker; they don’t arrange care themselves.",
+  text:"You shouldn’t have to. There are supports for caregivers outside the hospital, like day programs, respite care and help at home. I’ll ask the social worker to bring you some information before you leave, so you and Lena can look at it together.",ch:[{t:"Thank you. I didn’t know any of that existed.",go:'end',fx:[-5,0,0]}]},
  close2:{who:'v',pos:'sit',act:'nod',did:"Promised to check back in",text:"That makes sense. Your nurse knows you’re worried. I made sure of it. I’ll check back in half an hour, and if the pain gets worse before then, tell the triage desk right away.",ch:[{t:"Okay.",go:'end',fx:[-5,0,5]}]},
  end:{end:true,pos:'sit',emo:{you:'♥'},text:"Frank is taken care of, and so are you. Your wrist still needs an X-ray, but you’re staying to get it."}
 }},
@@ -344,35 +354,36 @@ kids:{title:"Two kids, one lap",role:'svc',vol:'Leo',time:'7:20',
   text:"You did the hard part: you noticed. When they call you, I’ll pack Theo’s colouring into a bag to take with him. And once you’re in a room, you can sign up for text updates, so you don’t have to keep watching the board.",ch:[{t:"“Theo, say thank you to Leo.”",go:'end'}]},
  end:{end:true,pos:'near',act:'wave',kid:'knear',emo:{kid:'Bye!',you:'♥'},text:"B-22 comes up on the board. You carry Zoe through the doors, and Theo follows, clutching a stack of dinosaurs."}
 }},
-fa:{title:"Something’s wrong",role:'fa',vol:'Jordan',time:'11:50',
- you:{name:'Dev, 22',desc:'Cut hand on broken glass. Wrapped at triage, waiting for stitches.',id:'B-31'},
- m:[55,40,25],wait:95,board:[['A-02',10],['A-09',35],['B-27',60],['C-05',140],['C-06',160]],
- without:"Dev’s bleeding goes unnoticed until he’s dizzy, and when the man across the room collapses, it takes longer for anyone trained to reach him.",
+al:{title:"Lost in translation",role:'al',vol:'Nadia',time:'8:30',
+ you:{name:'Hoa, 71',desc:'Cough and fever. Speaks little English, and her son is at work.',id:'C-14'},
+ m:[70,30,10],wait:140,board:[['A-05',15],['B-11',45],['B-20',80],['C-09',110],['C-21',190]],
+ without:"Hoa can’t follow the board or understand when her name is called. She might miss her turn, rely on a stranger to translate medical questions, or leave thinking she has been forgotten.",
  start:'a',nodes:{
- a:{who:'n',pos:'far',set:{bleed:1},emo:{you:'!'},text:"Your hand was wrapped at triage an hour ago. Now blood is soaking through the gauze, and you feel a bit light-headed. A volunteer in a red vest with a first-aid badge is talking to the triage nurse.",
-  ch:[{t:"Press on the dressing and call the volunteer over",go:'hand',fx:[-5,0,5]},{t:"Peel back the gauze to see how bad it is",go:'peel',fx:[15,-10,0]},{t:"Ignore it. You don’t want to make a fuss.",go:'ignore',fx:[10,-5,0]}]},
- peel:{who:'n',pos:'far',set:{bleed:2},emo:{you:'!!'},text:"The cut starts bleeding faster. The volunteer sees you from across the room and comes straight over.",ch:[{t:"Hold your hand out",go:'hand'}]},
- ignore:{who:'n',pos:'far',wait:-10,set:{bleed:2,pale:1},emo:{you:'…'},text:"Ten minutes later the room tilts a little. The volunteer notices how pale you’ve gone and comes over.",ch:[{t:"Look up",go:'hand'}]},
- hand:{who:'v',pos:'near',set:{handup:1,bleed:1},emo:{vol:'+'},fx:[-10,5,10],did:"Held pressure on the wound and alerted the triage nurse",note:"First-aid volunteers can hold direct pressure and raise the limb, then escalate right away. Re-dressing wounds or deciding on stitches is for clinical staff.",
-  text:"Hey, I’m Jordan, the first-aid volunteer. Keep the old dressing on. I’m going to press firmly on top of it and raise your hand above your heart. And I’m flagging the triage nurse right now.",
-  ch:[{t:"Can you give me something for the pain?",go:'meds'},{t:"Is it bad?",go:'bad'},{t:"Nod and breathe",go:'nurse',fx:[-5,0,0]}]},
- meds:{who:'v',pos:'near',emo:{vol:'✕'},fx:[0,0,10],note:"Volunteers never give medication, including over-the-counter painkillers.",text:"I can’t give any medication, not even Tylenol. That has to come from the nurse or doctor. I’ll make sure she knows you’re in pain. Keep breathing with me.",ch:[{t:"Okay",go:'nurse'}]},
- bad:{who:'v',pos:'near',act:'nod',emo:{vol:'♥'},fx:[-5,0,5],text:"That’s for the nurse to judge, and she’s on her way. What I can tell you is that you did the right thing by speaking up.",ch:[{t:"Okay",go:'nurse'}]},
- nurse:{who:'n',pos:'near',npos:'nnear',set:{bleed:0,pale:0},later:{delay:3200,set:{collapse:1},emo:{you:'!'}},fx:[-15,10,10],wait:-20,did:"Got Dev reassessed sooner",text:"The triage nurse comes out, reinforces the dressing and checks your blood pressure. She moves you up for reassessment, and B-31 drops on the board. Jordan stays with you a minute.\n\nThen there’s a thud. The man across the room who’d been coughing has slid out of his chair onto the floor. He isn’t moving.",
-  ch:[{t:"Shout: “Help! Someone’s collapsed!”",go:'code',fx:[-5,0,0]},{t:"Get up and shake him yourself",go:'shake',fx:[10,-5,0]},{t:"Freeze",go:'freeze',fx:[15,0,0]}]},
- shake:{who:'v',pos:'npc',set:{collapse:1},emo:{vol:'!'},text:"“Stay there and keep that hand up. I’ve got him!” Jordan is already moving.",ch:[{t:"Watch",go:'code'}]},
- freeze:{who:'n',pos:'npc',set:{collapse:1},emo:{you:'…'},text:"Your mouth goes dry. But Jordan heard the thud and is already moving.",ch:[{t:"Watch",go:'code'}]},
- code:{who:'n',pos:'npc',npos:'nnpc',act:'cpr',set:{collapse:1},emo:{vol:'Code Blue!'},wait:15,did:"Responded to a collapse with CPR and called the clinical team",note:"CPR and calling for help are within a certified first-aid volunteer’s scope, under clinical supervision. The medical team takes over the moment they arrive.",
-  text:"Jordan checks whether he responds and whether he’s breathing, then calls to the triage desk: “Code Blue, waiting room!” A nurse comes running. Jordan starts chest compressions, counting out loud, until the resuscitation team arrives and takes over. They wheel the man straight back.",ch:[{t:"Catch your breath",go:'after'}]},
- after:{who:'v',pos:'near',npos:'off',set:{collapse:0,gone:1},text:"He’s with the team now. That was a lot to watch. How are you doing?",ch:[{t:"Shaky. Is he going to be okay?",go:'ok'},{t:"I’m fine. Is my wait longer now?",go:'longer'}]},
- ok:{who:'v',pos:'near',emo:{vol:'♥'},fx:[-10,5,0],note:"Volunteers keep other patients’ information private.",text:"I honestly don’t know, and I couldn’t share his details even if I did. But he got help fast, partly because people around him spoke up. Let’s keep that hand up for now.",ch:[{t:"Okay",go:'end'}]},
- longer:{who:'v',pos:'near',act:'point',fx:[-5,0,15],text:s=>`Probably a bit. When an emergency comes in, the team gets pulled away and the board catches up. See? B-31 now says ${seenBy(s.wait)}. It’ll keep updating, and nobody’s forgotten you.`,ch:[{t:"Okay",go:'end'}]},
- end:{end:true,pos:'near',emo:{you:'♥'},text:"Your hand is still raised and the bleeding has stopped. You’ve also seen what a trained volunteer can do in the minute before the clinical team arrives."}
+ a:{who:'n',pos:'far',emo:{you:'?'},text:"It’s 8:30 pm. You hold your triage slip with C-14 on it, but the board is fast, small and in English, and you can’t follow the names being called. Your son usually translates, but he’s at work until eleven. At the triage desk, the nurse says something to a volunteer in an indigo vest and nods towards you.",
+  ch:[{t:"Hold up your slip and point at the board",go:'hi',fx:[-5,0,0]},{t:"Stay quiet. You don’t want to be a bother.",go:'skip',fx:[10,0,0]},{t:"Ask the man next to you what the board says",go:'neighbour'}]},
+ skip:{who:'n',pos:'far',wait:-15,emo:{you:'…'},text:"Fifteen minutes pass. Every time a name is called you sit up, unsure if it was yours. The volunteer finishes at the desk and heads your way.",ch:[{t:"Look up",go:'hi'}]},
+ neighbour:{who:'n',pos:'far',emo:{you:'?'},fx:[5,0,0],text:"He shrugs kindly. He doesn’t speak Vietnamese, and he isn’t sure how the board works either. The volunteer in the indigo vest sees the two of you and comes over.",ch:[{t:"Look up",go:'hi'}]},
+ hi:{who:'v',pos:'near',act:'wave',emo:{vol:'Hi!'},note:"Triage flags patients who may need language or access support, so Accessibility and Language volunteers know who to check on.",
+  text:"Hello, I’m Nadia. I help with languages and access. (She speaks slowly, smiles, and holds up a card with “I speak…” printed in twenty languages.) Can you point to yours?",
+  ch:[{t:"Point to “Tiếng Việt”",go:'interp',fx:[-10,5,5]},{t:"Say “English… little”",go:'interp',fx:[-5,0,0]}]},
+ interp:{who:'v',pos:'near',set:{tab:1},emo:{you:'!'},fx:[-15,10,15],did:"Connected Hoa to the hospital’s professional interpreter line",note:"Volunteers connect patients to the hospital’s own interpreters by phone or video. They don’t interpret medical information themselves, even if they speak the language.",
+  text:"(Nadia sets a tablet on the chair beside you and calls the hospital’s interpreter line. A calm voice greets you in Vietnamese.) Through the interpreter: I can explain how the wait works and pass anything you need to the nurse. What would help most?",ch:'HUB'},
+ hub:{who:'v',pos:'near',text:"(Through the interpreter) What else can I help with?",ch:'HUB'},
+ board:{who:'v',pos:'near',act:'point',fx:[-10,0,25],did:"Explained the wait-time board through the interpreter and wrote Hoa’s time on a large-print card",note:"Volunteers help patients read the AI wait-time board. They never promise when someone will be seen.",
+  text:s=>`(Through the interpreter) See C-14 on the board? That’s you. The time next to it is when you’re likely to be seen: ${seenBy(s.wait)}. It’s an estimate, so it can change if someone sicker comes in. (Nadia writes C-14 and the time in big letters on a card for you.)`,ch:'HUB'},
+ call:{who:'v',via:'far',pos:'near',fx:[-15,0,10],did:"Asked triage to note “interpreter needed” and to come to Hoa in person",note:"Volunteers pass access needs to staff so they are recorded, such as “interpreter needed” or “hard of hearing”.",
+  text:"(Through the interpreter) I’ve asked the nurse to add “Vietnamese interpreter needed” to your file. When it’s your turn, someone will come to you in person instead of just calling your name, and the doctor will use an interpreter too.",ch:'HUB'},
+ texts:{who:'v',pos:'near',fx:[-5,0,15],did:"Explained text updates and offered to help Hoa sign up once she’s in a room",note:"Volunteers help patients who find technology hard to use the wait board and text updates.",
+  text:"(Through the interpreter) Once you’re in a treatment room, you can get text updates about your tests and wait. I’ll help you sign up then, and we can add your son’s number so he gets them too.",ch:'HUB'},
+ dx:{who:'v',pos:'near',emo:{vol:'?'},fx:[0,0,10],note:"Volunteers never guess at diagnoses. Medical questions go to the clinical team, with an interpreter.",
+  text:"(Through the interpreter) That’s a question for the doctor, and I don’t want to guess. I’ll make sure the nurse knows you’re worried, and the doctor will talk with you through an interpreter.",ch:'HUB'},
+ end:{end:true,pos:'near',act:'wave',text:s=>s.did.length>=3?"Nadia moves on to the next person. You’re still waiting, but you know which number is yours, roughly when you’ll be seen, and that someone will come and find you.":"Nadia moves on. You understand a little more, but there was more she could have helped with. Try asking for more next time."}
 }}};
 
 /* ---------- menu ---------- */
 $('#cards').innerHTML=Object.entries(SC).map(([k,s])=>{const r=ROLES[s.role];return `<article class="card" style="--role:var(${r.v})">
- <div class="who"><svg class="av" viewBox="-40 -112 80 118" aria-hidden="true">${standing(V[k])}</svg><div><span class="chip">${r.n} volunteer</span><h3 style="margin-top:6px">${s.title}</h3></div></div>
+ <div class="who"><svg class="av" viewBox="-40 -112 80 118" aria-hidden="true">${standing(V[k])}</svg><h3>${s.title}</h3></div>
+ <span class="chip">${r.n.replace(' and ',' &amp; ')}</span>
  <p><b>You:</b> ${s.you.name}. ${s.you.desc}</p><p class="small">You’ll meet ${s.vol}.</p>
  <button data-k="${k}">Play this night</button></article>`}).join('');
 
@@ -404,6 +415,7 @@ function buildRoom(){const k=KEY,Y=YOU[k],isFA=k==='fa',isK=k==='kids';
  ${at(230,232,`<g id="you">${seated(Y,youOpts)}</g>`)}
  ${at(390,232,npc4)}
  ${at(470,232,`<g class="read">${seated(NPC.reader,{front:`<g><rect x="-20" y="-30" width="40" height="28" rx="2" fill="#f5f4ee" stroke="#ccc"/><path d="M-15 -24h12M-15 -18h30M-15 -12h30M2 -24h13" stroke="#aaa" stroke-width="2"/></g>`})}</g>`)}
+ ${KEY==='al'?`<g id="tab" style="display:none"><rect x="128" y="196" width="44" height="32" rx="4" fill="#222"/><rect class="glow" x="131" y="199" width="38" height="26" rx="2" fill="#cfe0ff"/><circle cx="150" cy="209" r="5" fill="#4a55c4"/><path d="M142 222q8-7 16 0" fill="#4a55c4"/></g>`:''}
  <g id="yCable" style="display:none"><path d="M194 246C204 270 232 262 250 226" stroke="#333" stroke-width="2.5" fill="none"/><rect x="244" y="212" width="11" height="16" rx="2" fill="#222"/><rect class="glow" x="246" y="214" width="7" height="11" rx="1" fill="#8fe3ff"/></g>
  ${isFA?`<g id="down" style="display:none" transform="translate(400 312)"><ellipse cx="-4" cy="10" rx="62" ry="7" fill="#0002"/><rect x="-60" y="-6" width="24" height="11" rx="5" fill="#4a4a3a"/><rect x="-44" y="-11" width="66" height="22" rx="11" fill="#6b8e4e"/><g transform="translate(36 -2)">${head({...NPC.man,closed:1,mouth:'ok'})}</g></g>`:''}
  ${isK?`<g transform="translate(380 300)"><ellipse cy="2" rx="34" ry="5" fill="#0002"/><rect x="-24" y="-26" width="5" height="27" rx="2" fill="#c99a2e"/><rect x="19" y="-26" width="5" height="27" rx="2" fill="#c99a2e"/><rect x="-30" y="-34" width="60" height="9" rx="4" fill="#f2c14e"/><rect x="-18" y="-40" width="22" height="7" rx="1" fill="#fff" transform="rotate(-6)"/><rect x="8" y="-38" width="12" height="3" rx="1.5" fill="#d9432f"/><rect x="10" y="-42" width="12" height="3" rx="1.5" fill="#3c9a5f"/></g>
@@ -452,7 +464,7 @@ function board(){const rows=[...cur.board,[cur.you.id,st.wait,1]].sort((a,b)=>a[
 function meters(){const M=[['Anxiety',st.anx,'#d98a3a','lower is better'],['Comfort',st.com,`var(${ROLES[cur.role].v})`,''],['Feeling informed',st.inf,'#4d7fc4','']];
  $('#meters').innerHTML=M.map(m=>`<div class="m"><div><span>${m[0]}${m[3]?` <span class="small">(${m[3]})</span>`:''}</span><span>${m[1]}</span></div><div class="bar"><i style="width:${m[1]}%;background:${m[2]}"></i></div></div>`).join('')}
 function scene(){const f=st.f,Y=YOU[KEY];
- tog('#yBlanket',f.blanket);tog('#yCup',f.water);tog('#yCable',f.charge);tog('#man',!f.collapse&&!f.gone);tog('#down',f.collapse);
+ tog('#yBlanket',f.blanket);tog('#tab',f.tab);tog('#yCup',f.water);tog('#yCable',f.charge);tog('#man',!f.collapse&&!f.gone);tog('#down',f.collapse);
  const you=$('#you');you.classList.toggle('shiver',!!f.cold);you.classList.toggle('up',!!f.handup);
  const s=$('#yStain');if(s)s.setAttribute('r',[0,4.5,7][f.bleed||0]);
  you.querySelector('.face').setAttribute('fill',f.pale?'#d8c0ad':Y.skin);
@@ -481,7 +493,7 @@ function go(id){const n=cur.nodes[id],tk=++st.tk;
   if(n.later.emo){setBub('#bY',n.later.emo.you);setBub('#bV',n.later.emo.vol);setBub('#bK',n.later.emo.kid)}moveKid(n.later.kid);if(n.later.pos)moveSeq(actors.vol,[n.later.pos])})()}
  if(n.end)return finish(n);
  const r=ROLES[cur.role],v=n.who==='v';
- const ch=n.ch.filter(c=>!c.k||!st.seen.has(c.k));
+ const ch=(n.ch==='HUB'?AHUB:n.ch).filter(c=>!c.k||!st.seen.has(c.k));
  $('#dlg').innerHTML=`${v?`<div class="spk"><svg class="pt" viewBox="-32 -108 64 64" aria-hidden="true">${standing(V[KEY])}</svg><b>${cur.vol}</b><span class="chip">${r.n} volunteer</span></div>`:''}
   <p class="txt in ${v?'':'nar'}">${T(n.text)}</p>
   ${n.note&&$('#notes').checked?`<p class="note"><b>Volunteer scope</b>${n.note}</p>`:''}

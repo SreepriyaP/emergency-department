@@ -42,9 +42,9 @@ h1{margin:6px 0 8px;font-size:clamp(28px,4vw,40px);line-height:1.1}
 .axis .tick{position:absolute;top:90px;font-size:14px;color:#46586A;transform:translateX(-50%)}
 .axis .tick:first-of-type{transform:none}
 .win{position:absolute;height:28px;border-radius:6px;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;white-space:nowrap}
-.w1{left:25%;width:25%;top:6px;background:#D6EEEA;border:2px solid #0F766E;color:#0B5A54}
-.w2{left:58.33%;width:25%;top:40px;background:#FFF1D6;border:2px solid #9A5B00;color:#6B4200}
-.came{position:absolute;left:calc(75% - 8px);top:69px;width:16px;height:16px;background:#14212B;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #14212B}
+.w1{left:22.22%;width:33.33%;top:6px;background:#D6EEEA;border:2px solid #0F766E;color:#0B5A54}
+.w2{left:55.56%;width:33.33%;top:40px;background:#FFF1D6;border:2px solid #9A5B00;color:#6B4200}
+.came{position:absolute;left:calc(60.56% - 8px);top:69px;width:16px;height:16px;background:#14212B;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #14212B}
 .tl p{margin:10px 0 0;font-size:17px;line-height:1.4;color:#33475A}
 .foot{font-size:14px;color:#46586A;margin-top:16px}
 .foot a{color:#0F766E;font-weight:700}
@@ -52,14 +52,14 @@ h1{margin:6px 0 8px;font-size:clamp(28px,4vw,40px);line-height:1.1}
 </head>
 <body>
 <main class="wrap">
-  <div class="phone" aria-label="Text messages to Ravi">
+  <div class="phone" aria-label="Text messages to Luis">
     <div class="screen">
-      <div class="ph-top"><div class="avatar" aria-hidden="true">ED</div><div style="font-size:19px;font-weight:700">Riverside ED</div><div style="font-size:14px;color:#46586A">Text message · to Ravi</div></div>
+      <div class="ph-top"><div class="avatar" aria-hidden="true">ED</div><div style="font-size:19px;font-weight:700">Riverside ED</div><div style="font-size:14px;color:#46586A">Text message · to Luis</div></div>
       <div class="thread">
-        <div class="m faded"><div class="ts">Today 10:17</div><div class="bub">Riverside ED: Hi, welcome to treatment room P01. We will text you both updates on tests and waiting times. Reply MENU to choose which updates you get, or STOP to opt out.</div></div>
-        <div class="m"><div class="ts">Today 11:00</div><div class="row"><div class="bub">Riverside ED: Hi, the team has ordered your lab tests. Estimated time for the doctor's review: <strong>12:30-13:00</strong>. This is an estimate and can change if more urgent patients arrive.</div><div class="num teal" aria-label="Note 1">1</div></div></div>
-        <div class="m"><div class="ts">Today 13:01</div><div class="bub">Riverside ED: Your lab tests are back. The doctor will go through them with you both.</div></div>
-        <div class="m"><div class="ts">Today 13:10</div><div class="row"><div class="bub warn">Riverside ED: Update: <span class="u">the doctors are busier than expected right now</span>. New estimate for the doctor's review: <strong>13:10-13:40</strong>. <span class="u">Please stay in the department.</span></div><div class="nums"><div class="num" aria-label="Note 2">2</div><div class="num" aria-label="Note 3">3</div><div class="num" aria-label="Note 4">4</div></div></div></div>
+        <div class="m faded"><div class="ts">Today 18:43</div><div class="bub">Riverside ED: Hi Luis, you are now in a treatment room (A03). We will text you updates on tests and waiting times. Reply MENU to choose which updates you get, or STOP to opt out.</div></div>
+        <div class="m"><div class="ts">Today 19:20</div><div class="row"><div class="bub">Riverside ED: Hi Luis, the team has ordered lab tests for you (your chest X-ray is already back). Estimated time for the doctor's review: <strong>22:20-22:50</strong>. This is an estimate and can change if more urgent patients arrive.</div><div class="num teal" aria-label="Note 1">1</div></div></div>
+        <div class="m"><div class="ts">Today 20:14</div><div class="bub">Riverside ED: Your lab tests are back. The doctor will go through them with you. Please stay in the department.</div></div>
+        <div class="m"><div class="ts">Today 20:20</div><div class="row"><div class="bub warn">Riverside ED: <span class="u">The heart blood test needs repeating 3 hours after the first sample</span>, so the new estimate for the doctor's review is <strong>22:50-23:20</strong>. <span class="u">Please stay in the department.</span></div><div class="nums"><div class="num" aria-label="Note 2">2</div><div class="num" aria-label="Note 3">3</div><div class="num" aria-label="Note 4">4</div></div></div></div>
       </div>
       <div class="ph-in"><div>Text message</div></div>
     </div>
@@ -69,27 +69,27 @@ h1{margin:6px 0 8px;font-size:clamp(28px,4vw,40px);line-height:1.1}
     <a class="back" href="index.html">← All demos</a>
     <div class="kicker">Replay of Sat 28 Nov 2026 · synthetic patient</div>
     <h1>What a patient sees when the wait changes</h1>
-    <p class="lede">Ravi (child, tummy pain). Every time in these texts was made by the model at that moment.</p>
+    <p class="lede">Luis, an adult with chest pain. Every time in these texts was made by the model at that moment.</p>
 
     <div class="notes">
       <div class="note"><div class="num teal">1</div><div><h2>A window, not a promise</h2><p>Times are always a 30-minute window and always say they can change. No text ever says a doctor <em>will</em> come at a set time.</p></div></div>
-      <div class="note"><div class="num">2</div><div><h2>Why it changed, in plain words</h2><p>The reason comes from the department's live state: doctors busy, urgent arrivals, or a long scan queue. Never a diagnosis or a result.</p></div></div>
+      <div class="note"><div class="num">2</div><div><h2>Why it changed, in plain words</h2><p>The reason is in everyday words: a test that has to be repeated, doctors busy, urgent arrivals or a long scan queue. Never a diagnosis or a test result.</p></div></div>
       <div class="note"><div class="num">3</div><div><h2>The new window, sent only when it matters</h2><p>The model re-checks every 10 minutes, but a text goes out only when the new window no longer overlaps the old one and the old one has passed by 10 minutes. Small changes stay quiet.</p></div></div>
       <div class="note"><div class="num">4</div><div><h2>What to do</h2><p>One clear action. No need to go and ask at the desk.</p></div></div>
     </div>
 
     <div class="tl">
       <h2>How it played out</h2>
-      <div class="axis" role="img" aria-label="Timeline: first window 12:30 to 13:00, new window 13:10 to 13:40, doctor came at 13:30">
+      <div class="axis" role="img" aria-label="Timeline: first window 22:20 to 22:50, new window 22:50 to 23:20, doctor reviewed the results at 22:55">
         <div class="line"></div>
-        <div class="tick" style="left:0">12:00</div><div class="tick" style="left:25%">12:30</div><div class="tick" style="left:50%">13:00</div><div class="tick" style="left:75%">13:30</div>
+        <div class="tick" style="left:0">22:00</div><div class="tick" style="left:33.33%">22:30</div><div class="tick" style="left:66.67%">23:00</div><div class="tick" style="left:100%;transform:translateX(-100%)">23:30</div>
         <div class="win w1">First window</div>
         <div class="win w2">New window</div>
         <div class="came"></div>
       </div>
-      <p><span style="display:inline-block;width:12px;height:12px;background:#14212B;border-radius:50%;vertical-align:0;margin-right:6px"></span><strong>Doctor came 13:30.</strong> The first estimate was too early. One update text, and the doctor arrived inside the new window.</p>
+      <p><span style="display:inline-block;width:12px;height:12px;background:#14212B;border-radius:50%;vertical-align:0;margin-right:6px"></span><strong>Doctor reviewed the results at 22:55.</strong> The repeat heart test pushed the review later. One update text, and the doctor came inside the new window.</p>
     </div>
-    <p class="foot">See all eight patients in the <a href="sms-replay.html">text update replay</a>, or how patients <a href="text-preferences.html">choose which texts they get</a>.</p>
+    <p class="foot">See Luis and seven other patients in the <a href="sms-replay.html">text update replay</a>, or how patients <a href="text-preferences.html">choose which texts they get</a>.</p>
   </div>
 </main>
 </body>
