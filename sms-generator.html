@@ -126,22 +126,25 @@ const hm = (m) => (m < 60 ? m + ' min' : (m % 60 === 0 ? Math.floor(m / 60) + ' 
 function range(m) {
   if (m <= 15) return 'within 15 min';
   const lo = Math.floor(m / 30) * 30, hi = lo + 30;
+  if (lo === 0) return 'within 30 min';
   if (hi <= 60) return 'about ' + lo + '-' + hi + ' min';
   return 'about ' + hm(lo) + ' to ' + hm(hi);
 }
+// Templates give every time as an estimate window and say it can change: no text promises a set time.
 function build(p) {
   const H = 'Riverside ED:';
   const who = p.guardian ? (S.useName ? p.first + "'s" : "your child's") : 'your';
   const hi = S.useName && !p.guardian ? 'Hi ' + p.first + ',' : 'Hi,';
-  const test = S.nameTest ? p.test : p.generic, you = p.guardian ? 'you both' : 'you';
+  const test = S.nameTest ? p.test : p.generic;
   const start = p.ahead * p.perTest, results = start + p.perTest + p.readMin, stop = ' Reply STOP to opt out.';
-  const aheadTxt = p.ahead === 0 ? 'No one is ahead in the queue. ' : (p.ahead === 1 ? '1 patient is ahead in the queue. ' : p.ahead + ' patients are ahead in the queue. ');
+  const est = ' This is an estimate and can change.';
+  const aheadTxt = p.ahead === 0 ? 'No one is ahead. ' : (p.ahead === 1 ? '1 patient is ahead. ' : p.ahead + ' patients are ahead. ');
   const reason = REASONS.find((r) => r[0] === S.reason)[2];
-  if (S.type === 'welcome') return H + ' ' + hi + ' you are signed up for text updates while ' + (p.guardian ? (S.useName ? p.first + ' is' : 'your child is') : 'you are') + ' in ' + p.room + '. We will text when the plan or wait time changes.' + stop;
-  if (S.type === 'scan') return H + ' ' + hi + ' ' + who + ' ' + test + ' is booked. ' + (S.detailed ? aheadTxt : '') + 'Expected start: ' + range(start) + '. A porter will collect ' + you + ' from ' + p.room + '.' + stop;
-  if (S.type === 'wait') return H + ' ' + hi + ' the team is waiting on ' + who + ' ' + test + ' results. A doctor should review them in ' + range(results) + (S.detailed ? ' (includes the time to read the images)' : '') + '. Feeling worse? Press the call button.' + stop;
-  if (S.type === 'delay') return H + ' Sorry, ' + who + ' ' + test + ' is running about ' + S.delay + ' min late because ' + reason + '. New expected start: ' + range(start + S.delay) + '. We will text again if this changes.' + stop;
-  return H + ' ' + hi + ' ' + who + ' results are back. A doctor will come to ' + p.room + ' to talk them through, expected ' + range(p.docMin) + '. Please stay in the department.' + stop;
+  if (S.type === 'welcome') return H + ' ' + hi + ' you are signed up for text updates while ' + (p.guardian ? (S.useName ? p.first + ' is' : 'your child is') : 'you are') + ' in ' + p.room + '. Reply MENU to choose which updates you get, or STOP to opt out.';
+  if (S.type === 'scan') return H + ' ' + hi + ' ' + who + ' ' + test + ' is booked. ' + (S.detailed ? aheadTxt : '') + 'Estimated start: ' + range(start) + '.' + est + stop;
+  if (S.type === 'wait') return H + ' ' + hi + ' we are waiting for ' + who + ' ' + test + ' results. Estimated time for the doctor to review them: ' + range(results) + '.' + est + ' Feeling worse? Press the call button.' + stop;
+  if (S.type === 'delay') return H + ' Sorry, ' + who + ' ' + test + ' is running about ' + S.delay + ' min late because ' + reason + '. New estimated start: ' + range(start + S.delay) + '. We will text again if this changes.' + stop;
+  return H + ' ' + hi + ' ' + who + ' results are back. A doctor will come to talk them through, usually ' + range(p.docMin) + ' but longer if the team is busy. Please stay in the department.' + stop;
 }
 const OK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Pass" style="flex-shrink:0"><path d="M5 12l5 5 9-10"></path></svg>';
 const WARN = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9A5B00" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Check" style="flex-shrink:0"><path d="M12 7v6"></path><path d="M12 17v.5"></path><circle cx="12" cy="12" r="10"></circle></svg>';
@@ -166,6 +169,7 @@ function render() {
   const checks = [[true, 'Approved template: no diagnosis or result values'],
     [gsm, gsm ? 'Plain characters only (GSM-7), so no Unicode splitting' : 'Contains special characters: message will split into short segments'],
     [segs <= 2, segs <= 2 ? 'Fits in ' + segs + ' SMS segment' + (segs > 1 ? 's' : '') : segs + ' segments: consider brief mode'],
+    [true, 'Times given as an estimate window, never a promised time'],
     [msg.indexOf('STOP') >= 0, 'Includes STOP opt-out']];
   if (S.nameTest) checks.push([false, 'Names the test: check this matches local privacy policy for SMS']);
   if (p.guardian) checks.push([true, 'Child patient: addressed to parent or guardian']);

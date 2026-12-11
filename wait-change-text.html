@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a patient sees when the wait changes (synthetic)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F4F6F8;color:#14212B;font-family:'Atkinson Hyperlegible Next',system-ui,-apple-system,'Segoe UI',sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:32px 20px 48px;display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:48px;align-items:start}
+@media (max-width:900px){.wrap{grid-template-columns:1fr;gap:28px}.phone{margin:0 auto}}
+.back{display:inline-block;margin-bottom:6px;font-size:15px;font-weight:700;color:#0F766E;text-decoration:none}
+.kicker{font-size:14px;color:#46586A;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+h1{margin:6px 0 8px;font-size:clamp(28px,4vw,40px);line-height:1.1}
+.lede{margin:0;font-size:18px;line-height:1.4;color:#33475A}
+.phone{width:100%;max-width:480px;border-radius:52px;background:#14212B;padding:14px}
+.screen{border-radius:40px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.ph-top{padding:22px 16px 14px;border-bottom:1px solid #E1E7EC;display:flex;flex-direction:column;align-items:center;gap:6px}
+.avatar{width:52px;height:52px;border-radius:50%;background:#0F766E;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px}
+.thread{padding:18px 14px 22px;display:flex;flex-direction:column;gap:16px;background:#FAFBFC}
+.m{display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.ts{font-size:13px;color:#46586A;padding-left:8px}
+.row{display:flex;gap:10px;align-items:flex-start;width:100%}
+.bub{max-width:86%;background:#E9EEF2;border-radius:22px 22px 22px 6px;padding:13px 17px;font-size:clamp(17px,2.4vw,20px);line-height:1.45}
+.bub.warn{background:#FFF1D6;color:#3D2600;border:2px solid #E8B867}
+.faded{opacity:.55}.faded .bub{font-size:16px}
+.u{text-decoration:underline;text-decoration-color:#B97A12;text-decoration-thickness:2px;text-underline-offset:4px}
+.num{width:32px;height:32px;flex-shrink:0;border-radius:50%;background:#9A5B00;color:#fff;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.num.teal{background:#0F766E}
+.nums{display:flex;flex-direction:column;gap:8px}
+.ph-in{padding:10px 16px 18px;border-top:1px solid #E1E7EC}
+.ph-in div{height:42px;border-radius:21px;border:1px solid #D5DEE5;display:flex;align-items:center;padding:0 16px;font-size:15px;color:#5A6B7A}
+.notes{display:flex;flex-direction:column;gap:14px;margin-top:22px}
+.note{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid #D5DEE5;border-radius:14px;padding:16px 18px}
+.note h2{margin:0 0 4px;font-size:20px}
+.note p{margin:0;font-size:17px;line-height:1.4;color:#33475A}
+.tl{background:#fff;border:1px solid #D5DEE5;border-radius:14px;padding:18px 20px;margin-top:14px}
+.tl h2{margin:0 0 12px;font-size:20px}
+.axis{position:relative;height:116px}
+.axis .line{position:absolute;left:0;right:0;top:76px;height:2px;background:#C3CED7}
+.axis .tick{position:absolute;top:90px;font-size:14px;color:#46586A;transform:translateX(-50%)}
+.axis .tick:first-of-type{transform:none}
+.win{position:absolute;height:28px;border-radius:6px;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.w1{left:25%;width:25%;top:6px;background:#D6EEEA;border:2px solid #0F766E;color:#0B5A54}
+.w2{left:58.33%;width:25%;top:40px;background:#FFF1D6;border:2px solid #9A5B00;color:#6B4200}
+.came{position:absolute;left:calc(75% - 8px);top:69px;width:16px;height:16px;background:#14212B;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #14212B}
+.tl p{margin:10px 0 0;font-size:17px;line-height:1.4;color:#33475A}
+.foot{font-size:14px;color:#46586A;margin-top:16px}
+.foot a{color:#0F766E;font-weight:700}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="phone" aria-label="Text messages to Ravi's parent">
+    <div class="screen">
+      <div class="ph-top"><div class="avatar" aria-hidden="true">ED</div><div style="font-size:19px;font-weight:700">Riverside ED</div><div style="font-size:14px;color:#46586A">Text message · to Ravi's parent</div></div>
+      <div class="thread">
+        <div class="m faded"><div class="ts">Today 10:17</div><div class="bub">Riverside ED: Hi, Ravi is now in a treatment room (P01). We will text you both updates on tests and waiting times. Reply MENU to choose which updates you get, or STOP to opt out.</div></div>
+        <div class="m"><div class="ts">Today 11:00</div><div class="row"><div class="bub">Riverside ED: Hi, the team has ordered lab tests for Ravi. Estimated time for the doctor's review: <strong>12:30-13:00</strong>. This is an estimate and can change if more urgent patients arrive.</div><div class="num teal" aria-label="Note 1">1</div></div></div>
+        <div class="m"><div class="ts">Today 13:01</div><div class="bub">Riverside ED: Ravi's lab tests are back. The doctor will go through them with you both.</div></div>
+        <div class="m"><div class="ts">Today 13:10</div><div class="row"><div class="bub warn">Riverside ED: Update: <span class="u">the doctors are busier than expected right now</span>. New estimate for the doctor's review: <strong>13:10-13:40</strong>. <span class="u">Please stay in the department.</span></div><div class="nums"><div class="num" aria-label="Note 2">2</div><div class="num" aria-label="Note 3">3</div><div class="num" aria-label="Note 4">4</div></div></div></div>
+      </div>
+      <div class="ph-in"><div>Text message</div></div>
+    </div>
+  </div>
+
+  <div>
+    <a class="back" href="index.html">← All demos</a>
+    <div class="kicker">Replay of Sat 28 Nov 2026 · synthetic patient</div>
+    <h1>What a parent sees when the wait changes</h1>
+    <p class="lede">Ravi (child, tummy pain). Every time in these texts was made by the model at that moment.</p>
+
+    <div class="notes">
+      <div class="note"><div class="num teal">1</div><div><h2>A window, not a promise</h2><p>Times are always a 30-minute window and always say they can change. No text ever says a doctor <em>will</em> come at a set time.</p></div></div>
+      <div class="note"><div class="num">2</div><div><h2>Why it changed, in plain words</h2><p>The reason comes from the department's live state: doctors busy, urgent arrivals, or a long scan queue. Never a diagnosis or a result.</p></div></div>
+      <div class="note"><div class="num">3</div><div><h2>The new window, sent only when it matters</h2><p>The model re-checks every 10 minutes, but a text goes out only when the new window no longer overlaps the old one and the old one has passed by 10 minutes. Small changes stay quiet.</p></div></div>
+      <div class="note"><div class="num">4</div><div><h2>What to do</h2><p>One clear action. No need to go and ask at the desk.</p></div></div>
+    </div>
+
+    <div class="tl">
+      <h2>How it played out</h2>
+      <div class="axis" role="img" aria-label="Timeline: first window 12:30 to 13:00, new window 13:10 to 13:40, doctor came at 13:30">
+        <div class="line"></div>
+        <div class="tick" style="left:0">12:00</div><div class="tick" style="left:25%">12:30</div><div class="tick" style="left:50%">13:00</div><div class="tick" style="left:75%">13:30</div>
+        <div class="win w1">First window</div>
+        <div class="win w2">New window</div>
+        <div class="came"></div>
+      </div>
+      <p><span style="display:inline-block;width:12px;height:12px;background:#14212B;border-radius:50%;vertical-align:0;margin-right:6px"></span><strong>Doctor came 13:30.</strong> The first estimate was too early. One update text, and the doctor arrived inside the new window.</p>
+    </div>
+    <p class="foot">See all eight patients in the <a href="sms-replay.html">text update replay</a>, or how patients <a href="text-preferences.html">choose which texts they get</a>.</p>
+  </div>
+</main>
+</body>
+</html>

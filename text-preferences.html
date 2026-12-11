@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choosing which text updates to get (synthetic)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F4F6F8;color:#14212B;font-family:'Atkinson Hyperlegible Next',system-ui,-apple-system,'Segoe UI',sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:32px 20px 48px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:48px;align-items:start}
+@media (max-width:900px){.wrap{grid-template-columns:1fr;gap:28px}.left{order:2}.phone,.replies{margin-left:auto;margin-right:auto}}
+.back{display:inline-block;margin-bottom:6px;font-size:15px;font-weight:700;color:#0F766E;text-decoration:none}
+.kicker{font-size:14px;color:#46586A;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+h1{margin:6px 0 8px;font-size:clamp(28px,4vw,40px);line-height:1.1}
+.lede{margin:0;font-size:18px;line-height:1.4;color:#33475A}
+.left{display:flex;flex-direction:column;gap:16px}
+.phone{width:100%;max-width:420px;border-radius:46px;background:#14212B;padding:13px}
+.screen{border-radius:34px;background:#fff;overflow:hidden;display:flex;flex-direction:column;height:720px}
+.ph-top{padding:20px 16px 12px;border-bottom:1px solid #E1E7EC;display:flex;flex-direction:column;align-items:center;gap:5px}
+.avatar{width:46px;height:46px;border-radius:50%;background:#0F766E;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px}
+.thread{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;background:#FAFBFC}
+.in,.out{display:flex;flex-direction:column;gap:4px}
+.in{align-items:flex-start}.out{align-items:flex-end}
+.ts{font-size:12px;color:#5A6B7A;padding:0 6px}
+.bub{max-width:88%;background:#E9EEF2;border-radius:18px 18px 18px 4px;padding:10px 14px;font-size:16px;line-height:1.4}
+.out .bub{max-width:70%;background:#0F766E;color:#fff;font-weight:700;border-radius:18px 18px 4px 18px}
+.ph-in{padding:10px 14px 16px;border-top:1px solid #E1E7EC}
+.ph-in div{height:40px;border-radius:20px;border:1px solid #D5DEE5;display:flex;align-items:center;padding:0 16px;font-size:14px;color:#5A6B7A}
+.replies{max-width:420px;width:100%}
+.replies .lbl{font-size:15px;font-weight:700;color:#46586A;margin-bottom:8px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{height:48px;min-width:96px;padding:0 18px;border-radius:10px;border:2px solid #0F766E;background:#fff;color:#0B5A54;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.btn[aria-pressed=true]{background:#0F766E;color:#fff}
+.btn.q{border:1px solid #8696A4;color:#33475A;background:transparent;min-width:0;font-weight:600;font-size:16px}
+.right{display:flex;flex-direction:column;gap:20px}
+.choice{background:#fff;border:2px solid #0F766E;border-radius:14px;padding:18px 22px}
+.choice .tag{font-size:14px;color:#0B5A54;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.choice .name{font-size:26px;font-weight:700;margin-top:4px}
+.cats{background:#fff;border:1px solid #D5DEE5;border-radius:14px;padding:4px 22px;margin:0;list-style:none}
+.cats li{display:flex;gap:16px;align-items:flex-start;padding:15px 0;border-top:1px solid #EEF2F5}
+.cats li:first-child{border-top:0}
+.cats h2{margin:0 0 3px;font-size:20px}
+.cats li.off h2{color:#5A6B7A}
+.cats li.off h2 span{font-weight:400}
+.cats p{margin:0;font-size:16px;line-height:1.4;color:#46586A}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.box{background:#fff;border:1px solid #D5DEE5;border-radius:14px;padding:18px 22px}
+.big{font-size:42px;line-height:1.1;font-weight:700;color:#0F766E}
+.box p{margin:4px 0 0;font-size:16px;line-height:1.4;color:#33475A}
+.box h2{margin:0;font-size:19px}
+.foot{font-size:14px;color:#46586A;margin:0}
+.foot a{color:#0F766E;font-weight:700}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="left">
+    <div class="phone" aria-label="Text conversation with Riverside ED">
+      <div class="screen">
+        <div class="ph-top"><div class="avatar" aria-hidden="true">ED</div><div style="font-size:17px;font-weight:700">Riverside ED</div><div style="font-size:13px;color:#46586A">Text message · to Kofi</div></div>
+        <div class="thread" id="thread" aria-live="polite"></div>
+        <div class="ph-in"><div>Text message</div></div>
+      </div>
+    </div>
+    <div class="replies">
+      <div class="lbl">Try it: reply as the patient</div>
+      <div class="btns">
+        <button class="btn" data-c="1" aria-pressed="false">Reply 1</button>
+        <button class="btn" data-c="2" aria-pressed="false">Reply 2</button>
+        <button class="btn" data-c="3" aria-pressed="false">Reply 3</button>
+        <button class="btn q" id="reset">Start over</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="right">
+    <div>
+      <a class="back" href="index.html">← All demos</a>
+      <div class="kicker">Text preferences</div>
+      <h1>Patients choose how many texts they get</h1>
+      <p class="lede">Done by replying to a text, so it works on any phone with no app, link or mobile data. Reception can also set it when the patient signs up.</p>
+    </div>
+    <div class="choice"><div class="tag" id="tag"></div><div class="name" id="name"></div></div>
+    <ul class="cats" id="cats"></ul>
+    <div class="duo">
+      <div class="box"><div class="big" id="count"></div><p>texts Kofi would have got after sign-up on the replay day (all updates: 5)</p></div>
+      <div class="box"><h2>Always available</h2><p>MENU changes the choice at any time. STOP ends all texts. No reply means all updates.</p></div>
+    </div>
+    <p class="foot">See these texts in context in the <a href="sms-replay.html">text update replay</a> (Kofi, A-525).</p>
+  </div>
+</main>
+<script>
+const OPTS = [
+  { name: 'All updates', short: 'all updates', count: 5 },
+  { name: 'Fewer texts: wait changes and next steps', short: 'texts when your wait changes or there is a next step', count: 3 },
+  { name: 'Fewest texts: next steps only', short: 'texts when there is a next step', count: 1 }
+];
+// max = the highest option number that still gets this kind of text
+const CATS = [
+  { label: 'Tests ordered, with a time estimate', ex: '"The team has ordered lab tests for you. Estimated time for the doctor\'s review: 17:10-17:40."', max: 1 },
+  { label: 'Each result is back', ex: '"Your lab tests are back. The doctor will go through them with you."', max: 1 },
+  { label: 'Wait changes and delays', ex: '"Update: the doctors are busier than expected right now. New estimate for the doctor\'s review: 17:10-17:40."', max: 2 },
+  { label: 'Next steps', ex: 'The doctor has finished, a discharge plan is ready, or a ward bed is being arranged.', max: 3 }
+];
+const BASE = [
+  ['in', '14:17', 'Riverside ED: Hi Kofi, you are now in a treatment room (A01). We will text you updates on tests and waiting times. Reply MENU to choose which updates you get, or STOP to opt out.'],
+  ['out', '14:18', 'MENU'],
+  ['in', '14:18', 'Riverside ED: Which updates do you want? Reply 1 for all updates. Reply 2 for fewer texts (wait changes and next steps only). Reply 3 for fewest (next steps only). Reply STOP to stop all texts.']
+];
+const YES = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sent" style="flex-shrink:0"><path d="M5 12l5 5 9-10"></path></svg>';
+const NO = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8696A4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Not sent" style="flex-shrink:0"><path d="M6 12h12"></path></svg>';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let choice = 0;
+function render() {
+  const eff = choice || 1, o = OPTS[eff - 1];
+  const msgs = BASE.slice();
+  if (choice) msgs.push(['out', '14:19', String(choice)], ['in', '14:19', 'Riverside ED: Done. You will get ' + o.short + '. Reply MENU to change this at any time.']);
+  $('thread').innerHTML = msgs.map((m) => '<div class="' + m[0] + '">' + (m[0] === 'in' ? '<div class="ts">Today ' + m[1] + '</div>' : '') + '<div class="bub">' + esc(m[2]) + '</div></div>').join('');
+  $('thread').scrollTop = $('thread').scrollHeight;
+  $('tag').textContent = choice ? 'Kofi chose option ' + choice : 'No reply yet, so the default applies';
+  $('name').textContent = o.name;
+  $('cats').innerHTML = CATS.map((k) => {
+    const on = eff <= k.max;
+    return '<li class="' + (on ? '' : 'off') + '">' + (on ? YES : NO) + '<div><h2>' + esc(k.label) + (on ? '' : ' <span>(not sent)</span>') + '</h2><p>' + esc(k.ex) + '</p></div></li>';
+  }).join('');
+  $('count').textContent = o.count;
+  document.querySelectorAll('[data-c]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.c === choice)));
+}
+document.querySelectorAll('[data-c]').forEach((b) => b.addEventListener('click', () => { choice = +b.dataset.c; render(); }));
+$('reset').addEventListener('click', () => { choice = 0; render(); });
+render();
+</script>
+</body>
+</html>
