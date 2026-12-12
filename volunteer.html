@@ -257,11 +257,11 @@ const HUB=[
  {t:"I’m okay for now, thanks.",go:'end'}];
 
 const AHUB=[
- {k:'b',t:"What does the board mean? Which one is me?",go:'board'},
- {k:'c',t:"I won’t understand when they call my name.",go:'call'},
- {k:'s',t:"Can I get updates on my phone?",go:'texts'},
- {k:'d',t:"Is it pneumonia? What’s wrong with me?",go:'dx'},
- {t:"That’s all for now, thank you.",go:'end'}];
+ {k:'b',t:"“Que veut dire le tableau ? Où est mon numéro ?” (What does the board mean? Where’s my number?)",go:'board'},
+ {k:'c',t:"“Je ne comprends pas quand on appelle les noms.” (I can’t understand when they call names.)",go:'call'},
+ {k:'s',t:"“Est-ce que je peux recevoir des messages sur mon téléphone ?” (Can I get updates on my phone?)",go:'texts'},
+ {k:'d',t:"“Est-ce que j’ai une pneumonie ?” (Do I have pneumonia?)",go:'dx'},
+ {t:"“C’est tout, merci.” (That’s all, thank you.)",go:'end'}];
 
 const SC={
 svc:{title:"Hour three",role:'svc',vol:'Sam',time:'9:40',
@@ -355,29 +355,29 @@ kids:{title:"Two kids, one lap",role:'svc',vol:'Leo',time:'7:20',
  end:{end:true,pos:'near',act:'wave',kid:'knear',emo:{kid:'Bye!',you:'♥'},text:"B-22 comes up on the board. You carry Zoe through the doors, and Theo follows, clutching a stack of dinosaurs."}
 }},
 al:{title:"Lost in translation",role:'al',vol:'Nadia',time:'8:30',
- you:{name:'Hoa, 71',desc:'Cough and fever. Speaks little English, and her son is at work.',id:'C-14'},
+ you:{name:'Solange, 71',desc:'Cough and fever. Speaks little English, and her son is at work.',id:'C-14'},
  m:[70,30,10],wait:140,board:[['A-05',15],['B-11',45],['B-20',80],['C-09',110],['C-21',190]],
- without:"Hoa can’t follow the board or understand when her name is called. She might miss her turn, rely on a stranger to translate medical questions, or leave thinking she has been forgotten.",
+ without:"Solange can’t follow the board or understand when her name is called. She might miss her turn, rely on a stranger to translate medical questions, or leave thinking she has been forgotten.",
  start:'a',nodes:{
- a:{who:'n',pos:'far',emo:{you:'?'},text:"It’s 8:30 pm. You hold your triage slip with C-14 on it, but the board is fast, small and in English, and you can’t follow the names being called. Your son usually translates, but he’s at work until eleven. At the triage desk, the nurse says something to a volunteer in an indigo vest and nods towards you.",
+ a:{who:'n',pos:'far',emo:{you:'?'},text:"It’s 8:30 pm. Your slip says C-14, but the board is small, fast and in English, and you can’t make out the names being called. Your son usually translates, but he’s at work until eleven. At the triage desk, the nurse points you out to a volunteer in an indigo vest.",
   ch:[{t:"Hold up your slip and point at the board",go:'hi',fx:[-5,0,0]},{t:"Stay quiet. You don’t want to be a bother.",go:'skip',fx:[10,0,0]},{t:"Ask the man next to you what the board says",go:'neighbour'}]},
- skip:{who:'n',pos:'far',wait:-15,emo:{you:'…'},text:"Fifteen minutes pass. Every time a name is called you sit up, unsure if it was yours. The volunteer finishes at the desk and heads your way.",ch:[{t:"Look up",go:'hi'}]},
- neighbour:{who:'n',pos:'far',emo:{you:'?'},fx:[5,0,0],text:"He shrugs kindly. He doesn’t speak Vietnamese, and he isn’t sure how the board works either. The volunteer in the indigo vest sees the two of you and comes over.",ch:[{t:"Look up",go:'hi'}]},
+ skip:{who:'n',pos:'far',wait:-15,emo:{you:'…'},text:"Fifteen minutes pass. Each time a name is called you sit up, unsure if it was yours. The volunteer finishes at the desk and heads your way.",ch:[{t:"Look up",go:'hi'}]},
+ neighbour:{who:'n',pos:'far',emo:{you:'?'},fx:[5,0,0],text:"He shrugs kindly. He doesn’t speak French, and he isn’t sure how the board works either. The volunteer sees you both and comes over.",ch:[{t:"Look up",go:'hi'}]},
  hi:{who:'v',pos:'near',act:'wave',emo:{vol:'Hi!'},note:"Triage flags patients who may need language or access support, so Accessibility and Language volunteers know who to check on.",
-  text:"Hello, I’m Nadia. I help with languages and access. (She speaks slowly, smiles, and holds up a card with “I speak…” printed in twenty languages.) Can you point to yours?",
-  ch:[{t:"Point to “Tiếng Việt”",go:'interp',fx:[-10,5,5]},{t:"Say “English… little”",go:'interp',fx:[-5,0,0]}]},
- interp:{who:'v',pos:'near',set:{tab:1},emo:{you:'!'},fx:[-15,10,15],did:"Connected Hoa to the hospital’s professional interpreter line",note:"Volunteers connect patients to the hospital’s own interpreters by phone or video. They don’t interpret medical information themselves, even if they speak the language.",
-  text:"(Nadia sets a tablet on the chair beside you and calls the hospital’s interpreter line. A calm voice greets you in Vietnamese.) Through the interpreter: I can explain how the wait works and pass anything you need to the nurse. What would help most?",ch:'HUB'},
- hub:{who:'v',pos:'near',text:"(Through the interpreter) What else can I help with?",ch:'HUB'},
- board:{who:'v',pos:'near',act:'point',fx:[-10,0,25],did:"Explained the wait-time board through the interpreter and wrote Hoa’s time on a large-print card",note:"Volunteers help patients read the AI wait-time board. They never promise when someone will be seen.",
-  text:s=>`(Through the interpreter) See C-14 on the board? That’s you. The time next to it is when you’re likely to be seen: ${seenBy(s.wait)}. It’s an estimate, so it can change if someone sicker comes in. (Nadia writes C-14 and the time in big letters on a card for you.)`,ch:'HUB'},
- call:{who:'v',via:'far',pos:'near',fx:[-15,0,10],did:"Asked triage to note “interpreter needed” and to come to Hoa in person",note:"Volunteers pass access needs to staff so they are recorded, such as “interpreter needed” or “hard of hearing”.",
-  text:"(Through the interpreter) I’ve asked the nurse to add “Vietnamese interpreter needed” to your file. When it’s your turn, someone will come to you in person instead of just calling your name, and the doctor will use an interpreter too.",ch:'HUB'},
- texts:{who:'v',pos:'near',fx:[-5,0,15],did:"Explained text updates and offered to help Hoa sign up once she’s in a room",note:"Volunteers help patients who find technology hard to use the wait board and text updates.",
-  text:"(Through the interpreter) Once you’re in a treatment room, you can get text updates about your tests and wait. I’ll help you sign up then, and we can add your son’s number so he gets them too.",ch:'HUB'},
- dx:{who:'v',pos:'near',emo:{vol:'?'},fx:[0,0,10],note:"Volunteers never guess at diagnoses. Medical questions go to the clinical team, with an interpreter.",
-  text:"(Through the interpreter) That’s a question for the doctor, and I don’t want to guess. I’ll make sure the nurse knows you’re worried, and the doctor will talk with you through an interpreter.",ch:'HUB'},
- end:{end:true,pos:'near',act:'wave',text:s=>s.did.length>=3?"Nadia moves on to the next person. You’re still waiting, but you know which number is yours, roughly when you’ll be seen, and that someone will come and find you.":"Nadia moves on. You understand a little more, but there was more she could have helped with. Try asking for more next time."}
+  text:"Hello, I’m Nadia. I help people with language and access needs. Which language do you speak? You can point to it on this card.",
+  ch:[{t:"Point to “Français” on her card",go:'interp',fx:[-10,5,5]},{t:"Say “English… little”",go:'interp',fx:[-5,0,0]}]},
+ interp:{who:'n',pos:'near',set:{tab:1},emo:{you:'!'},fx:[-15,10,15],did:"Connected Solange to the hospital’s professional interpreter line",note:"Volunteers connect patients to the hospital’s own interpreters by phone or video. They don’t interpret medical information themselves, even if they speak the language.",
+  text:"Nadia sets a tablet on the chair beside you and calls the hospital’s interpreter line. A calm voice says “Bonjour” and repeats everything Nadia says in French.",ch:[{t:"Lean towards the tablet",go:'ready'}]},
+ ready:{who:'v',pos:'sit',act:'nod',text:"Good. Ask me anything, and the interpreter will help us both. I can explain the board and pass on anything you need to the nurse. What would help most?",ch:'HUB'},
+ board:{who:'v',pos:'sit',act:'point',fx:[-10,0,25],did:"Explained the wait-time board through the interpreter and wrote Solange’s time on a large-print card",note:"Volunteers help patients read the AI wait-time board. They never promise when someone will be seen.",
+  text:s=>`That’s you: C-14. You’ll likely be seen ${seenBy(s.wait)}. It’s an estimate, so it can move if someone sicker arrives. I’ll write your number and the time on a card in big letters so you can keep it.`,ch:'HUB'},
+ call:{who:'v',via:'far',pos:'sit',fx:[-15,0,10],did:"Asked triage to note “interpreter needed” and to come to Solange in person",note:"Volunteers pass access needs to staff so they are recorded, such as “interpreter needed” or “hard of hearing”.",
+  text:"I’ve told the nurse you need a French interpreter, and it’s on your file now. When it’s your turn, someone will come and find you instead of calling your name. The doctor will use an interpreter too.",ch:'HUB'},
+ texts:{who:'v',pos:'sit',fx:[-5,0,15],did:"Explained text updates and offered to help Solange sign up once she’s in a room",note:"Volunteers help patients who find technology hard to use the wait board and text updates.",
+  text:"Yes. Once you’re in a treatment room, you can get text updates about your tests and wait. I’ll help you sign up then, and we can add your son’s number so he gets them too.",ch:'HUB'},
+ dx:{who:'v',pos:'sit',emo:{vol:'?'},fx:[0,0,10],note:"Volunteers never guess at diagnoses. Medical questions go to the clinical team, with an interpreter.",
+  text:"That’s one for the doctor, and I won’t guess. I’ll let the nurse know you’re worried. The doctor will explain everything with an interpreter.",ch:'HUB'},
+ end:{end:true,pos:'sit',act:'wave',text:s=>s.did.length>=3?"Nadia moves on to the next person. You’re still waiting, but now you know which number is yours, roughly when you’ll be seen, and that someone will come and find you.":"Nadia moves on. You understand a little more, but there was more she could have helped with. Try asking her more next time."}
 }}};
 
 /* ---------- menu ---------- */
