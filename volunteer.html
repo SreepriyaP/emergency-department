@@ -7,11 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Atkinson+Hyperlegible+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: warm, humane, plain-spoken; a patient's-eye view of a long night.
-   IDEA: a hospital waiting room played like a cosy visual novel, with a live wait-time board.
-   PICTURE: a wide animated waiting room: chubby characters breathe, blink, cough, rock a baby; volunteers walk, sit, wave and react.
-   COLOUR and TYPE: mint clinical walls, night window, deep green LED board; vests teal / rose / indigo; Archivo + Atkinson Hyperlegible.
-   LAYOUT: title band and scenario cards; in play: full-width scene, then dialogue beside board and meters. */
 :root{color-scheme:light dark;
 --bg:light-dark(#e4f1ec,#0d1b18);--wall:light-dark(#cfe7df,#1a3630);--wall2:light-dark(#bfdcd3,#152d28);--floor:light-dark(#d9e4dc,#122520);--tile:light-dark(#c7d6cc,#1a332c);
 --ink:light-dark(#10302a,#e2f2ec);--mute:light-dark(#46655e,#9dbdb4);--card:light-dark(#ffffff,#16302a);
@@ -365,7 +360,7 @@ al:{title:"Lost in translation",role:'al',vol:'Nadia',time:'8:30',
  neighbour:{who:'n',pos:'far',emo:{you:'?'},fx:[5,0,0],text:"He shrugs kindly. He doesn’t speak French, and he isn’t sure how the board works either. The volunteer sees you both and comes over.",ch:[{t:"Look up",go:'hi'}]},
  hi:{who:'v',pos:'near',act:'wave',emo:{vol:'Hi!'},note:"Triage flags patients who may need language or access support, so Accessibility and Language volunteers know who to check on.",
   text:"Hello, I’m Nadia. I help people with language and access needs. Which language do you speak? You can point to it on this card.",
-  ch:[{t:"Point to “Français” on her card",go:'interp',fx:[-10,5,5]},{t:"Say “English… little”",go:'interp',fx:[-5,0,0]}]},
+  ch:[{t:"Point to “Français” on her card",go:'interp',fx:[-10,5,5]},{t:"Say “Je parle pas l'anglais”",go:'interp',fx:[-5,0,0]}]},
  interp:{who:'n',pos:'near',set:{tab:1},emo:{you:'!'},fx:[-15,10,15],did:"Connected Solange to the hospital’s professional interpreter line",note:"Volunteers connect patients to the hospital’s own interpreters by phone or video. They don’t interpret medical information themselves, even if they speak the language.",
   text:"Nadia sets a tablet on the chair beside you and calls the hospital’s interpreter line. A calm voice says “Bonjour” and repeats everything Nadia says in French.",ch:[{t:"Lean towards the tablet",go:'ready'}]},
  ready:{who:'v',pos:'sit',act:'nod',text:"Good. Ask me anything, and the interpreter will help us both. I can explain the board and pass on anything you need to the nurse. What would help most?",ch:'HUB'},
