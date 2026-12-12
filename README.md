@@ -24,7 +24,7 @@ The same board, where you control what happens.
 
 **Text update replay** (`sms-replay.html`) · best on a phone
 Text threads from eight patients on the same day.
-1. Choose a patient from the list (try **A-563 Luis**).
+1. Choose a patient from the list (try **Luis**).
 2. Press **Play** and watch texts arrive as tests are ordered, finish or run late.
 3. Compare each step's first estimate with its latest one in the table.
 
